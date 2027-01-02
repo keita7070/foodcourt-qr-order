@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: フードコートQR注文 API
+  version: 0.1.0
+paths:
+  /stores/{id}/menu:
+    get:
+      operationId: getStoreMenu
+      summary: 店舗別のメニューを取得する
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 店舗とメニュー
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoreMenu"
+        "404":
+          description: 店舗が見つからない
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    StoreMenu:
+      type: object
+      required: [id, name, is_supported, is_accepting, items]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        is_supported:
+          type: boolean
+        is_accepting:
+          type: boolean
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/MenuItem"
+    MenuItem:
+      type: object
+      required: [id, name, price, is_sold_out, allergens_registered, allergens]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        price:
+          type: integer
+        image_url:
+          type: string
+        is_sold_out:
+          type: boolean
+        allergens_registered:
+          type: boolean
+        allergens:
+          type: array
+          items:
+            type: string
+    Error:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
